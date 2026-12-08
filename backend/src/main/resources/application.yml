@@ -38,6 +38,17 @@ springdoc:
   api-docs:
     path: /v3/api-docs
 
-# TODO (DESAFIO - RabbitMQ): defina aqui as propriedades da sua topologia (exchange, routing key,
-# filas, DLQ) e leia-as via uma classe de propriedades de configuração (veja o padrão usado
-# em outras configurações do projeto).
+app:
+  rabbitmq:
+    compra-direta-publicada:
+      exchange: compra-direta.events
+      routing-key: compra-direta.publicada
+      queue: compra-direta.publicada.notificar-fornecedores
+      dead-letter-exchange: compra-direta.events.dlx
+      dead-letter-routing-key: compra-direta.publicada.notificar-fornecedores.dlq
+      dead-letter-queue: compra-direta.publicada.notificar-fornecedores.dlq
+    retry:
+      max-attempts: 3
+      initial-interval: 1000
+      multiplier: 2.0
+      max-interval: 10000
