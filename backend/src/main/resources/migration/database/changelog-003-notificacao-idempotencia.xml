@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <!--
+        Garante no banco a idempotência do consumidor de notificações: mesmo com entregas concorrentes da mesma
+        mensagem, só pode existir uma notificação por fornecedor em cada compra direta.
+    -->
+    <changeSet id="003-unique-notificacao-fornecedor-por-compra" author="desafio">
+        <addUniqueConstraint
+                tableName="notificacao_fornecedor"
+                columnNames="compra_direta_id, fornecedor_id"
+                constraintName="uk_notificacao_fornecedor_compra_fornecedor"/>
+    </changeSet>
+
+</databaseChangeLog>
